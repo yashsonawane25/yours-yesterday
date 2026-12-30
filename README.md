@@ -6,9 +6,9 @@
 
 [Install](#install-in-antigravity) · [Try the demo](#try-the-demo) · [Commands](#command-reference) · [Benchmarks](BENCHMARKS.md) · [Release checks](RELEASE_READINESS.md)
 
-[![Animated walkthrough of saving a checkpoint, changing checkout.py, and resuming with a warning](media/demo.gif)](media/yours-yesterday.mp4)
+[![Animated walkthrough of saving a checkpoint, changing checkout.py, and resuming with a warning](media/handoff.gif)](media/handoff.mp4)
 
-[**Watch the 20-second vertical demo**](media/yours-yesterday.mp4) · [**Download the skill ZIP**](https://raw.githubusercontent.com/yashsonawane25/yours-yesterday/main/dist/yours-yesterday.zip)
+[**Watch the 24-second demo with sound**](media/handoff.mp4) · [**Download the skill ZIP**](https://raw.githubusercontent.com/yashsonawane25/yours-yesterday/main/dist/yours-yesterday.zip)
 
 *Python 3.10+ · SQLite · No pip install · No background server* · [MIT](LICENSE)
 
@@ -80,7 +80,7 @@ your-project/
 
 ## Try the demo
 
-Run `python .agents/skills/yours-yesterday/scripts/yy.py demo` from the project root. It saves a sample checkpoint in a temporary directory, edits a disposable file, reopens the notebook and prints **CHANGED · checkout.py**. Your actual notes and code are untouched. The animation above uses this example and a dashboard with sample notes.
+Run `python .agents/skills/yours-yesterday/scripts/yy.py demo` from the project root. It saves a sample checkpoint in a temporary directory, edits a disposable file, reopens the notebook and prints **CHANGED · checkout.py**. Your actual notes and code are untouched. The video above illustrates this example using the Brag workflow with a sample decision and excerpts of actual CLI output. The chat prompts are examples.
 
 ### Your first two chats
 
@@ -123,7 +123,7 @@ python .agents/skills/yours-yesterday/scripts/yy.py dashboard
 
 ### How much context gets returned?
 
-`resume` and `find` default to **1,200 UTF-8 bytes**. Set `--budget` from 64 to 4,096. The tool returns complete records only. Increase the budget if a record cannot fit. `--stats` prints bytes and an approximate bytes/4 token count to stderr. It excludes the final newline, instructions, tool calls and model responses. [See actual measurements](BENCHMARKS.md).
+`resume` and `find` default to **1,200 UTF-8 bytes**. Set `--budget` from 64 to 4,096. Search skips oversized records and keeps looking for complete matches. Resume always targets the requested checkpoint and asks you to increase the budget if it cannot fit. `--stats` prints bytes and an approximate bytes/4 token count to stderr. It excludes the final newline, instructions, tool calls and model responses. [See actual measurements](BENCHMARKS.md).
 
 ## The offline notebook
 
@@ -166,6 +166,6 @@ python browser_test.py "PATH_TO_CHROME"
 python bench.py
 ```
 
-The browser test needs Chrome. Optional media generation with `python tools/reel.py` requires Windows fonts, Pillow and FFmpeg. None of these are required by the installed skill.
+The browser test needs Chrome. Rebuilding the [original silent walkthrough](media/yours-yesterday.mp4) with `python tools/reel.py` requires Windows fonts, Pillow and FFmpeg. None of these are required by the installed skill.
 
 [Release evidence](RELEASE_READINESS.md) · [Requirements](REQUIREMENTS_MATRIX.md) · [Design research](PHASE_ZERO.md) · [Changes](CHANGELOG.md)

@@ -90,13 +90,18 @@ def evidence(root, row):
     return f'{state} · {row["path"]}'
 
 
-def render(root, row):
+def render(root, row, available):
     lines = [f'#{row["id"]} {row["stamp"][:10]} · {row["body"]}']
     if row["todo"]:
         lines.append("Next: " + row["todo"])
     if row["path"]:
+        # Avoid reading linked files when even the shortest status cannot fit.
+        shortest = "\n".join([*lines, "CHANGED · " + row["path"]])
+        if len(shortest.encode()) > available:
+            return None
         lines.append(evidence(root, row))
-    return "\n".join(lines)
+    text = "\n".join(lines)
+    return text if len(text.encode()) <= available else None
 
 
 def words(text):
@@ -119,14 +124,24 @@ def retrieve(db, root, args):
             score = len(terms & keys)
             if score:
                 results.append((score, row))
-        rows = [r for _, r in sorted(results, key=lambda x: -x[0])[:3]]
-    output = ""
+        rows = (r for _, r in sorted(results, key=lambda x: -x[0]))
+    output = []
+    matched = False
+    remaining = args.budget
     for row in rows:
-        candidate = (output + "\n" + render(root, row)).lstrip()
-        if len(candidate.encode()) > args.budget:
-            return output or "Match exceeds budget. Raise --budget."
-        output = candidate
-    return output or ("No matching notes." if args.command == "find" else "No checkpoint or note found.")
+        matched = True
+        entry = render(root, row, remaining)
+        if entry is None:
+            continue
+        output.append(entry)
+        remaining -= len(entry.encode()) + 1
+        if len(output) == 3 or remaining <= 0:
+            break
+    if output:
+        return "\n".join(output)
+    if matched:
+        return "Match exceeds budget. Raise --budget."
+    return "No matching notes." if args.command == "find" else "No checkpoint or note found."
 
 
 def dashboard(db, root, folder):

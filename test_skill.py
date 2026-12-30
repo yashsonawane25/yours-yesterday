@@ -83,6 +83,23 @@ class Journey(unittest.TestCase):
         self.call("save", " ", fail=True)
         self.call("save", "改"*140, fail=True)
 
+    def test_search_skips_large_hits_but_resume_keeps_latest(self):
+        self.call("save", "Refunds use cents", "--next", "Test")
+        (self.root / "checkout.py").write_text("fee = 30")
+        for i in range(4):
+            self.call("save", f"Refunds {i} " + "改"*50, "--next", "Review",
+                      "--file", "checkout.py")
+        result = self.call("find", "refunds", "--budget", "64")
+        self.assertIn("Refunds use cents", result)
+        self.assertLessEqual(len(result.encode()), 64)
+        self.assertIn("exceeds", self.call("resume", "--budget", "64"))
+        self.assertIn("exceeds", self.call("find", "Review", "--budget", "64"))
+        self.call("save", "Refunds updated")
+        result = self.call("find", "refunds", "--budget", "100")
+        self.assertIn("Refunds updated", result)
+        self.assertIn("Refunds use cents", result)
+        self.assertLessEqual(len(result.encode()), 100)
+
     def test_scope(self):
         child = self.root / "api"
         child.mkdir()

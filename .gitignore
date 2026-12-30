@@ -7,3 +7,4 @@ dist/*
 *.db-*
 .yours-yesterday/
 .qa/
+brag-output*/

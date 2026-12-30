@@ -7,7 +7,7 @@ Scope follows the conversation and fresh-start approval. No previous implementat
 | Phase 0 and human name | PHASE_ZERO.md, Yours, Yesterday | Research complete at documented depth |
 | Fresh install, clean build, lightweight ZIP | build.py, test_bundle and PowerShell demo | Passed on Windows |
 | Persistence and recovery | SQLite, test_resume, test_corrupt_database | Context recovery passed. No file rollback or database repair |
-| Token efficiency | test_budget, test_retention_and_budget and BENCHMARKS.md | Output bounded. Actual host tokens unknown |
+| Token efficiency | test_budget, test_search_skips_large_hits_but_resume_keeps_latest, test_retention_and_budget and BENCHMARKS.md | Output bounded. Actual host tokens unknown |
 | Relevant recall and deduplication | test_rank and test_resume | Keyword matching and exact duplicates only |
 | Freshness | test_evidence checks changed, unchanged, missing, outside-root and absolute paths | Passed |
 | Discovery and selection | test_scope exercises nested Go in Node, nested Git and two same-name roots | Manifest selection only. No service orchestration |
