@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+dist/*
+!dist/yours-yesterday.zip
+!dist/yours-yesterday.zip.sha256
+*.db
+*.db-*
+.yours-yesterday/
+.qa/

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yours, Yesterday · @PROJECT@</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:4vw 6vw 10vh;max-width:1060px;background:#f8f6ef;color:#153e36;font:16px/1.5 system-ui;overflow-wrap:anywhere}
+header,section,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #c5cfc4;padding:12px 0 22px;font:italic bold 24px Georgia}
+header small{margin-left:auto;font:12px system-ui}
+svg{width:38px}
+h1{font:normal clamp(38px,6vw,70px)/1.05 Georgia;letter-spacing:-.04em;margin:48px 0 12px}
+small,code,output{color:#506960;font-size:13px}
+section{margin:38px 0 18px}
+input,button{font:inherit;border:1px solid #bccbc0;border-radius:22px;color:inherit;background:transparent;padding:9px 16px}
+input{flex:1;min-width:130px;background:white}
+button{cursor:pointer;font-size:14px}
+button:hover{border-color:#153e36}
+button[aria-pressed=true]{background:#153e36;color:white}
+nav{gap:6px}
+main{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr));margin-top:12px}
+article{background:#fffefa;border:1px solid #dedfd3;border-radius:12px;padding:24px;box-shadow:0 4px 8px #25403c06}
+article[data-kind=Checkpoint]{border-top:4px solid #cb562c}
+article small{text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+h2{font:24px/1.25 Georgia;margin:14px 0}
+b{color:#ac411b;margin-right:6px}
+code{background:#eff3eb;padding:4px 8px}
+</style>
+<header><svg viewBox="0 0 40 32" aria-hidden="true"><rect width="40" height="32" rx="5" fill="#cb562c"/><path d="M2 4L20 19 38 4" fill="none" stroke="white" stroke-width="2"/></svg> Yours, Yesterday <small>Offline snapshot &nbsp; @DATE@</small></header>
+<h1>@PROJECT@</h1>
+Saved notes and next steps. Run <code>dashboard</code> again to refresh.
+<section><input type="search" aria-label="Search notes" placeholder="Search notes, paths or next steps">
+<nav aria-label="Filter notes"><button aria-pressed="true" data-filter="">All</button><button aria-pressed="false" data-filter="Checkpoint">Checkpoints</button><button aria-pressed="false" data-filter="Note">Notes</button></nav></section>
+<output aria-live="polite"></output>
+<main><!--cards--></main>
+<script>
+const input = document.querySelector('input')
+const buttons = document.querySelectorAll('button')
+const cards = document.querySelectorAll('article')
+function refresh(){
+ const filter = document.querySelector('[aria-pressed=true]').dataset.filter
+ let count=0
+ for(const card of cards){
+   card.hidden = !!(filter && filter!==card.dataset.kind) || !card.textContent.toLowerCase().includes(input.value.trim().toLowerCase())
+   if(!card.hidden) count++
+ }
+ document.querySelector('output').textContent = cards.length ? (count ? count+' of '+cards.length+' saved' : 'No matching notes. Try another search or filter.') : 'No notes yet. Save your first handoff to get started.'
+}
+for(const button of buttons) button.onclick=()=>{
+ for(const item of buttons) item.setAttribute('aria-pressed',String(item===button))
+ refresh()
+}
+input.oninput=refresh
+refresh()
+</script></html>
